@@ -1,0 +1,85 @@
+# ============================================================
+#  .gitignore — Landing Page L'Étoile
+#  Gerado automaticamente pelo Antigravity
+# ============================================================
+
+# ── Variáveis de ambiente / Segredos ────────────────────────
+.env
+.env.local
+.env.*.local
+.env.production
+*.secret
+
+# ── Dependências (Node / npm) ────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── Builds / Distribuição ────────────────────────────────────
+dist/
+build/
+out/
+.output/
+
+# ── Cache ────────────────────────────────────────────────────
+.cache/
+.parcel-cache/
+.vite/
+.nuxt/
+.next/
+
+# ── Logs ────────────────────────────────────────────────────
+logs/
+*.log
+
+# ── Sistema Operacional ──────────────────────────────────────
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+
+# ── Editores de Código ───────────────────────────────────────
+# VS Code (manter .vscode/extensions.json e settings.json é opcional)
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# JetBrains IDEs
+.idea/
+*.iml
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# ── Arquivos temporários / Backup ────────────────────────────
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# ── Thumbnails e mídias geradas ──────────────────────────────
+*.thumb
+
+# ── Comprimidos locais ───────────────────────────────────────
+*.zip
+*.tar.gz
+*.rar
