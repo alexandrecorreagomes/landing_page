@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'Étoile | Odontologia Premium & Estética Dental</title>
+  <meta name="description" content="Descubra a arte de desenhar sorrisos que expressam sua verdadeira essência. Atendimento exclusivo, tecnologia 3D e spa odontológico com o Dr. Marcus Santos.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS v4 CDN -->
+  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+
+  <!-- Custom Theme Configurations for Tailwind v4 -->
+  <style type="text/tailwindcss">
+    @theme {
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      
+      --color-gold-50: #FAF8F2;
+      --color-gold-100: #F4EFE6;
+      --color-gold-200: #E5D5C0;
+      --color-gold-300: #C5A880;
+      --color-gold-400: #B3966E;
+      --color-gold-500: #A38A60;
+      
+      --color-grafite-950: #121210;
+      --color-grafite-900: #1C1C1A;
+      --color-grafite-800: #2C2C29;
+      --color-grafite-600: #4E4E4A;
+      --color-grafite-400: #7E7E7A;
+      
+      --color-off-white: #FAF9F6;
+    }
+
+    /* Adições de utilitários personalizados para animação de scroll sutil */
+    .fade-in-on-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .fade-in-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-off-white font-sans text-grafite-900 antialiased selection:bg-gold-200 selection:text-grafite-900">
+
+  <!-- Header / Navbar -->
+  <header id="header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 h-20 sm:h-24 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="#" class="flex flex-col select-none group">
+        <span class="font-serif text-2xl sm:text-3xl font-light tracking-[0.2em] text-grafite-900 group-hover:text-gold-500 transition-colors duration-300">L'ÉTOILE</span>
+        <span class="text-[9px] font-sans tracking-[0.4em] text-gold-500 uppercase -mt-1 pl-0.5">Odontologia Premium</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center space-x-8 lg:space-x-12">
+        <a href="#sobre" class="text-sm font-medium text-grafite-600 hover:text-gold-500 transition-colors duration-300 tracking-wider">A Clínica</a>
+        <a href="#especialidades" class="text-sm font-medium text-grafite-600 hover:text-gold-500 transition-colors duration-300 tracking-wider">Especialidades</a>
+        <a href="#tecnologia" class="text-sm font-medium text-grafite-600 hover:text-gold-500 transition-colors duration-300 tracking-wider">Diferenciais</a>
+        <a href="#depoimentos" class="text-sm font-medium text-grafite-600 hover:text-gold-500 transition-colors duration-300 tracking-wider">Depoimentos</a>
+      </nav>
+
+      <!-- Desktop CTA Button -->
+      <div class="hidden md:block">
+        <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" 
+           class="inline-flex items-center justify-center px-6 py-3 border border-gold-300 text-xs font-semibold tracking-widest text-grafite-900 uppercase bg-transparent hover:bg-gold-300 hover:text-white rounded-full transition-all duration-300 ease-in-out shadow-sm hover:shadow-md">
+          Agendar Consulta
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 text-grafite-900 focus:outline-none" aria-label="Menu de Navegação">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 transition-transform duration-300" id="hamburger-icon">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </button>
+
+    </div>
+
+    <!-- Mobile Drawer Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden fixed top-20 sm:top-24 left-0 w-full bg-off-white/95 backdrop-blur-lg border-b border-gold-200/20 py-8 px-6 shadow-lg transition-all duration-300 ease-in-out transform origin-top scale-y-0 opacity-0">
+      <nav class="flex flex-col space-y-6 text-center">
+        <a href="#sobre" class="text-base font-medium text-grafite-800 hover:text-gold-500 transition-colors tracking-wide py-2">A Clínica</a>
+        <a href="#especialidades" class="text-base font-medium text-grafite-800 hover:text-gold-500 transition-colors tracking-wide py-2">Especialidades</a>
+        <a href="#tecnologia" class="text-base font-medium text-grafite-800 hover:text-gold-500 transition-colors tracking-wide py-2">Diferenciais</a>
+        <a href="#depoimentos" class="text-base font-medium text-grafite-800 hover:text-gold-500 transition-colors tracking-wide py-2">Depoimentos</a>
+        <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" 
+           class="inline-block w-full py-4 border border-gold-300 text-xs font-semibold tracking-widest text-grafite-900 uppercase bg-gold-300 text-white rounded-full transition-colors duration-300">
+          Agendar Avaliação
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen pt-28 pb-16 md:pt-36 md:pb-24 flex items-center overflow-hidden bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-gold-50/40 via-off-white to-off-white">
+    <!-- Decorative Floating Elements -->
+    <div class="absolute top-1/4 right-0 w-96 h-96 bg-gold-100/30 rounded-full blur-3xl pointer-events-none -z-10"></div>
+    <div class="absolute bottom-10 left-10 w-72 h-72 bg-gold-50/40 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      
+      <!-- Hero Left: Content -->
+      <div class="lg:col-span-7 flex flex-col items-start text-left space-y-6 sm:space-y-8">
+        
+        <!-- Premium Tagline -->
+        <span class="inline-flex items-center space-x-2 px-4 py-2 border border-gold-300/40 bg-gold-50/50 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-300 animate-pulse"></span>
+          <span class="text-[10px] sm:text-xs font-semibold tracking-[0.2em] text-gold-500 uppercase">Experiência Odontológica de Alta Performance</span>
+        </span>
+
+        <!-- Main Title -->
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-grafite-900 leading-[1.1] tracking-tight">
+          A arte de esculpir <br class="hidden sm:inline" />
+          <span class="italic font-normal text-gold-500">sorrisos</span> que refletem sua essência.
+        </h1>
+
+        <!-- Subtitle description -->
+        <p class="font-sans text-base sm:text-lg md:text-xl text-grafite-600 font-light max-w-xl leading-relaxed">
+          Tecnologia avançada, conforto absoluto e atendimento ultra-personalizado. Redefinimos o conceito de saúde e estética dental para que sua autoestima brilhe naturalmente.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
+          <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" 
+             class="inline-flex items-center justify-center px-8 py-4 sm:py-5 bg-gold-300 hover:bg-gold-400 text-white font-semibold tracking-wider rounded-full shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 text-sm">
+            <span>Agendar Avaliação Premium</span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 ml-2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+          <a href="#especialidades" 
+             class="inline-flex items-center justify-center px-8 py-4 sm:py-5 border border-grafite-900/10 hover:border-grafite-900/40 text-grafite-800 font-medium tracking-wider rounded-full hover:bg-gold-50/30 transition-all duration-300 text-sm">
+            Conhecer Especialidades
+          </a>
+        </div>
+
+        <!-- Micro Social Proof -->
+        <div class="flex flex-wrap items-center gap-6 pt-4 border-t border-gold-200/20 w-full max-w-md">
+          <div class="flex -space-x-3">
+            <div class="w-8 h-8 rounded-full border-2 border-off-white bg-gold-200 flex items-center justify-center font-bold text-[10px] text-grafite-900">A</div>
+            <div class="w-8 h-8 rounded-full border-2 border-off-white bg-gold-300 flex items-center justify-center font-bold text-[10px] text-white">M</div>
+            <div class="w-8 h-8 rounded-full border-2 border-off-white bg-grafite-800 flex items-center justify-center font-bold text-[10px] text-white">J</div>
+          </div>
+          <div>
+            <div class="flex items-center space-x-1">
+              <!-- Stars -->
+              <span class="text-gold-300 text-sm">★</span>
+              <span class="text-gold-300 text-sm">★</span>
+              <span class="text-gold-300 text-sm">★</span>
+              <span class="text-gold-300 text-sm">★</span>
+              <span class="text-gold-300 text-sm">★</span>
+            </div>
+            <p class="text-xs text-grafite-600 font-medium">Classificada com 4.9/5 estrelas por mais de 500 pacientes</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Hero Right: Image with premium design -->
+      <div class="lg:col-span-5 relative w-full max-w-md lg:max-w-none mx-auto flex items-center justify-center">
+        <!-- Background golden glow behind image -->
+        <div class="absolute inset-0 bg-gradient-to-br from-gold-300/10 to-transparent rounded-tr-[12rem] rounded-bl-[6rem] -rotate-3 scale-105 filter blur-sm"></div>
+        
+        <!-- Image Frame -->
+        <div class="relative w-full aspect-[4/5] overflow-hidden border border-gold-200/30 shadow-2xl rounded-tr-[10rem] rounded-bl-[5rem] rounded-tl-[2rem] rounded-br-[2rem] bg-gold-100/20 group">
+          <img src="images/hero_dentistry.png" alt="Consultório odontológico premium L'Étoile" 
+               class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <!-- Elegant overlay gradient -->
+          <div class="absolute inset-0 bg-gradient-to-t from-grafite-950/20 via-transparent to-transparent"></div>
+        </div>
+
+        <!-- Decorative Floating Badge -->
+        <div class="absolute -bottom-6 -left-6 bg-white border border-gold-200/40 p-5 rounded-2xl shadow-xl flex items-center space-x-4 max-w-[220px] backdrop-blur-md">
+          <div class="w-10 h-10 rounded-full bg-gold-50 flex items-center justify-center text-gold-500 border border-gold-100 flex-shrink-0">
+            <!-- Medical cross / flower elegant icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-grafite-900 uppercase tracking-wider">Acreditação ONA</p>
+            <p class="text-[10px] text-grafite-600 mt-0.5">Segurança e excelência em nível máximo</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section: Especialidades (Cards Interativos) -->
+  <section id="especialidades" class="py-24 sm:py-32 bg-white relative">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+      
+      <!-- Section Title -->
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-20 fade-in-on-scroll">
+        <span class="text-xs font-semibold tracking-[0.2em] text-gold-500 uppercase">Excelência Clínica</span>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-grafite-900 leading-tight">
+          Nossas Especialidades
+        </h2>
+        <p class="text-base sm:text-lg text-grafite-600 font-light leading-relaxed">
+          Técnicas exclusivas e tecnologias sofisticadas desenhadas para proporcionar resultados estéticos harmoniosos e saúde funcional duradoura.
+        </p>
+      </div>
+
+      <!-- Specialties Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <!-- Card 1: Estética Dental -->
+        <div class="fade-in-on-scroll group relative bg-off-white hover:bg-gold-50/20 border border-gold-200/10 hover:border-gold-300/40 rounded-3xl p-8 sm:p-10 transition-all duration-500 ease-in-out shadow-sm hover:shadow-xl hover:-translate-y-2 flex flex-col h-full">
+          <!-- Icon -->
+          <div class="w-14 h-14 rounded-2xl bg-white border border-gold-200/30 flex items-center justify-center text-gold-500 mb-8 group-hover:scale-110 group-hover:bg-gold-300 group-hover:text-white transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="w-8 h-8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 0 1-6.364 0M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Z" />
+            </svg>
+          </div>
+          <!-- Title -->
+          <h3 class="font-serif text-2xl font-light text-grafite-900 mb-4 group-hover:text-gold-500 transition-colors duration-300">
+            Estética Dental <br class="hidden lg:inline"/>
+            <span class="text-base font-sans text-grafite-600 block mt-1 font-light italic">(Lentes de Contato)</span>
+          </h3>
+          <!-- Description -->
+          <p class="text-sm font-sans text-grafite-600 leading-relaxed font-light mb-6 flex-grow">
+            Facetas e lentes de porcelana ultrafinas projetadas sob medida. Ideal para harmonizar a cor, formato e proporções dos dentes com naturalidade máxima.
+          </p>
+          <!-- Read more/Action link -->
+          <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-semibold tracking-wider text-grafite-800 hover:text-gold-500 transition-colors duration-300 uppercase mt-auto">
+            <span>Saber Mais</span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5 ml-1.5 transition-transform duration-300 group-hover:translate-x-1">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Card 2: Ortodontia Invisível -->
+        <div class="fade-in-on-scroll group relative bg-off-white hover:bg-gold-50/20 border border-gold-200/10 hover:border-gold-300/40 rounded-3xl p-8 sm:p-10 transition-all duration-500 ease-in-out shadow-sm hover:shadow-xl hover:-translate-y-2 flex flex-col h-full">
+          <!-- Icon -->
+          <div class="w-14 h-14 rounded-2xl bg-white border border-gold-200/30 flex items-center justify-center text-gold-500 mb-8 group-hover:scale-110 group-hover:bg-gold-300 group-hover:text-white transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="w-8 h-8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+          </div>
+          <!-- Title -->
+          <h3 class="font-serif text-2xl font-light text-grafite-900 mb-4 group-hover:text-gold-500 transition-colors duration-300">
+            Ortodontia Invisível <br class="hidden lg:inline"/>
+            <span class="text-base font-sans text-grafite-600 block mt-1 font-light italic">(Alinhadores)</span>
+          </h3>
+          <!-- Description -->
+          <p class="text-sm font-sans text-grafite-600 leading-relaxed font-light mb-6 flex-grow">
+            Tratamentos altamente estéticos com alinhadores invisíveis. Planejamento 100% digital em 3D, garantindo conforto, rapidez e liberdade durante o dia a dia.
+          </p>
+          <!-- Read more/Action link -->
+          <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-semibold tracking-wider text-grafite-800 hover:text-gold-500 transition-colors duration-300 uppercase mt-auto">
+            <span>Saber Mais</span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5 ml-1.5 transition-transform duration-300 group-hover:translate-x-1">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Card 3: Implantodontia Avançada -->
+        <div class="fade-in-on-scroll group relative bg-off-white hover:bg-gold-50/20 border border-gold-200/10 hover:border-gold-300/40 rounded-3xl p-8 sm:p-10 transition-all duration-500 ease-in-out shadow-sm hover:shadow-xl hover:-translate-y-2 flex flex-col h-full">
+          <!-- Icon -->
+          <div class="w-14 h-14 rounded-2xl bg-white border border-gold-200/30 flex items-center justify-center text-gold-500 mb-8 group-hover:scale-110 group-hover:bg-gold-300 group-hover:text-white transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="w-8 h-8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751A11.959 11.959 0 0 1 12 5.714Z" />
+            </svg>
+          </div>
+          <!-- Title -->
+          <h3 class="font-serif text-2xl font-light text-grafite-900 mb-4 group-hover:text-gold-500 transition-colors duration-300">
+            Implantodontia <br class="hidden lg:inline"/>
+            <span class="text-base font-sans text-grafite-600 block mt-1 font-light italic">(Avançada)</span>
+          </h3>
+          <!-- Description -->
+          <p class="text-sm font-sans text-grafite-600 leading-relaxed font-light mb-6 flex-grow">
+            Implantes de última geração e próteses fixas com carga imediata. Reabilitações seguras com cirurgia guiada por computador, promovendo bem-estar rápido.
+          </p>
+          <!-- Read more/Action link -->
+          <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-semibold tracking-wider text-grafite-800 hover:text-gold-500 transition-colors duration-300 uppercase mt-auto">
+            <span>Saber Mais</span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5 ml-1.5 transition-transform duration-300 group-hover:translate-x-1">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Card 4: Harmonização Orofacial -->
+        <div class="fade-in-on-scroll group relative bg-off-white hover:bg-gold-50/20 border border-gold-200/10 hover:border-gold-300/40 rounded-3xl p-8 sm:p-10 transition-all duration-500 ease-in-out shadow-sm hover:shadow-xl hover:-translate-y-2 flex flex-col h-full">
+          <!-- Icon -->
+          <div class="w-14 h-14 rounded-2xl bg-white border border-gold-200/30 flex items-center justify-center text-gold-500 mb-8 group-hover:scale-110 group-hover:bg-gold-300 group-hover:text-white transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="w-8 h-8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316A2.192 2.192 0 0 0 14.502 4h-5.004c-.53 0-1.039.248-1.378.675l-.822 1.316Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 1-1 9 9 0 0 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5Z" />
+            </svg>
+          </div>
+          <!-- Title -->
+          <h3 class="font-serif text-2xl font-light text-grafite-900 mb-4 group-hover:text-gold-500 transition-colors duration-300">
+            Harmonização Orofacial <br class="hidden lg:inline"/>
+            <span class="text-base font-sans text-grafite-600 block mt-1 font-light italic">(e Estética Facial)</span>
+          </h3>
+          <!-- Description -->
+          <p class="text-sm font-sans text-grafite-600 leading-relaxed font-light mb-6 flex-grow">
+            Preenchimentos estruturados e toxina botulínica integrados ao sorriso. Harmonizamos as linhas do rosto para evidenciar a sua beleza natural.
+          </p>
+          <!-- Read more/Action link -->
+          <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-semibold tracking-wider text-grafite-800 hover:text-gold-500 transition-colors duration-300 uppercase mt-auto">
+            <span>Saber Mais</span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5 ml-1.5 transition-transform duration-300 group-hover:translate-x-1">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Diferenciais (Experiência do Paciente & Spa) -->
+  <section id="tecnologia" class="py-24 sm:py-32 bg-gold-50/30 border-y border-gold-200/10">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+      
+      <!-- Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        
+        <!-- Left: Text -->
+        <div class="lg:col-span-7 space-y-8 fade-in-on-scroll">
+          <div class="space-y-4">
+            <span class="text-xs font-semibold tracking-[0.2em] text-gold-500 uppercase">Tecnologia & Conforto</span>
+            <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-grafite-900 leading-tight">
+              Uma nova experiência de <br class="hidden sm:inline" />
+              atendimento e cuidado.
+            </h2>
+          </div>
+          
+          <p class="text-base sm:text-lg text-grafite-600 font-light leading-relaxed">
+            Eliminamos a ansiedade clássica dos tratamentos odontológicos com um ambiente acolhedor, aromaterapia relaxante, música ambiente personalizada e técnicas de sedação consciente para um atendimento totalmente livre de dor e estresse.
+          </p>
+
+          <!-- Icon Pillars Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-4">
+            
+            <!-- Pillar 1 -->
+            <div class="flex items-start space-x-4">
+              <div class="w-10 h-10 rounded-xl bg-white border border-gold-200/50 flex items-center justify-center text-gold-500 flex-shrink-0">
+                <!-- 3D Scanner Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.637 10.637ZM10.5 7.5v6m3-3h-6" />
+                </svg>
+              </div>
+              <div class="space-y-1">
+                <h4 class="font-serif text-lg font-medium text-grafite-900">Escaneamento Intraoral 3D</h4>
+                <p class="text-xs text-grafite-600 font-light leading-relaxed">Esqueça os moldes tradicionais desconfortáveis. Mapeamos sua arcada em segundos com precisão micrométrica.</p>
+              </div>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="flex items-start space-x-4">
+              <div class="w-10 h-10 rounded-xl bg-white border border-gold-200/50 flex items-center justify-center text-gold-500 flex-shrink-0">
+                <!-- Spa / Drop Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18" />
+                </svg>
+              </div>
+              <div class="space-y-1">
+                <h4 class="font-serif text-lg font-medium text-grafite-900">Spa Odontológico</h4>
+                <p class="text-xs text-grafite-600 font-light leading-relaxed">Óculos de realidade virtual para entretenimento e poltronas massageadoras integradas para o seu relaxamento.</p>
+              </div>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="flex items-start space-x-4">
+              <div class="w-10 h-10 rounded-xl bg-white border border-gold-200/50 flex items-center justify-center text-gold-500 flex-shrink-0">
+                <!-- Laser Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />
+                </svg>
+              </div>
+              <div class="space-y-1">
+                <h4 class="font-serif text-lg font-medium text-grafite-900">Odontologia Sem Dor</h4>
+                <p class="text-xs text-grafite-600 font-light leading-relaxed">Equipamento de anestesia computadorizada que administra o medicamento de forma precisa e totalmente indolor.</p>
+              </div>
+            </div>
+
+            <!-- Pillar 4 -->
+            <div class="flex items-start space-x-4">
+              <div class="w-10 h-10 rounded-xl bg-white border border-gold-200/50 flex items-center justify-center text-gold-500 flex-shrink-0">
+                <!-- Shield Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
+                </svg>
+              </div>
+              <div class="space-y-1">
+                <h4 class="font-serif text-lg font-medium text-grafite-900">Materiais Biocompatíveis</h4>
+                <p class="text-xs text-grafite-600 font-light leading-relaxed">Utilizamos apenas resinas e cerâmicas de alta tecnologia e biocompatibilidade com a saúde do seu corpo.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right: Decorative Feature Card -->
+        <div class="lg:col-span-5 relative flex items-center justify-center fade-in-on-scroll">
+          <div class="absolute inset-0 bg-gradient-to-tr from-gold-200/10 to-transparent rounded-[4rem] rotate-3 scale-105 filter blur-xs"></div>
+          
+          <div class="bg-white border border-gold-200/40 p-8 sm:p-12 rounded-[3rem] shadow-2xl relative w-full space-y-8">
+            <h3 class="font-serif text-3xl font-light text-grafite-900">Agende sua Experiência</h3>
+            <p class="text-sm text-grafite-600 font-light leading-relaxed">
+              Dedicamos horários estendidos e personalizados para cada paciente para garantir que cada etapa do seu diagnóstico seja detalhada e sem pressa.
+            </p>
+            
+            <ul class="space-y-4">
+              <li class="flex items-center space-x-3 text-sm text-grafite-800">
+                <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                <span>Consulta inicial de 1h30m</span>
+              </li>
+              <li class="flex items-center space-x-3 text-sm text-grafite-800">
+                <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                <span>Diagnóstico com Câmera Intraoral</span>
+              </li>
+              <li class="flex items-center space-x-3 text-sm text-grafite-800">
+                <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                <span>Planejamento estético personalizado</span>
+              </li>
+            </ul>
+
+            <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" 
+               class="flex items-center justify-center w-full py-4 bg-grafite-900 hover:bg-gold-500 hover:text-white text-white font-semibold text-xs tracking-widest uppercase rounded-full transition-all duration-300">
+              Solicitar Contato Especializado
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Sobre / Biografia Dr. Marcus -->
+  <section id="sobre" class="py-24 sm:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        
+        <!-- Left: Professional Photo -->
+        <div class="lg:col-span-5 relative w-full max-w-md lg:max-w-none mx-auto order-last lg:order-first fade-in-on-scroll">
+          <div class="absolute inset-0 bg-gold-100/30 rounded-bl-[10rem] rounded-tr-[5rem] rotate-3 scale-105 filter blur-xs"></div>
+          
+          <div class="relative aspect-[3/4] overflow-hidden rounded-bl-[8rem] rounded-tr-[4rem] rounded-tl-[2rem] rounded-br-[2rem] border border-gold-200/40 shadow-2xl bg-gold-50/50">
+            <img src="images/dr_marcus_santos.png" alt="Dr. Marcus Santos - Responsável Técnico da Clínica L'Étoile" 
+                 class="w-full h-full object-cover object-top" />
+          </div>
+
+          <!-- CRO Badge Floating -->
+          <div class="absolute bottom-6 right-6 bg-grafite-900 border border-gold-300/30 text-gold-100 py-3 px-5 rounded-xl shadow-lg text-center backdrop-blur-md">
+            <p class="text-[10px] font-semibold tracking-widest uppercase text-gold-400">Dr. Marcus Santos</p>
+            <p class="text-[9px] text-gold-200 mt-0.5">CRO-SP 124.578</p>
+          </div>
+        </div>
+
+        <!-- Right: Professional Biography & Persuasion -->
+        <div class="lg:col-span-7 space-y-8 fade-in-on-scroll">
+          
+          <div class="space-y-4">
+            <span class="text-xs font-semibold tracking-[0.2em] text-gold-500 uppercase">O Dentista Chefe</span>
+            <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-grafite-900 leading-tight">
+              A ciência e a arte aliadas na <br class="hidden sm:inline" />
+              recriação de sorrisos únicos.
+            </h2>
+          </div>
+
+          <div class="space-y-6 text-base text-grafite-600 font-light leading-relaxed">
+            <p>
+              À frente da Clínica L'Étoile está o <strong>Dr. Marcus Santos</strong>, referência nacional em Odontologia Estética Reabilitadora. Com mais de 12 anos de experiência, ele acredita que cada sorriso é uma impressão digital que deve expressar a identidade de cada pessoa, e não um padrão artificial.
+            </p>
+            <p>
+              Graduado e pós-graduado pelas melhores instituições de odontologia do país, Dr. Marcus especializou-se em Reabilitação Oral de alta complexidade em centros internacionais na Alemanha e Suíça. Sua metodologia integra a precisão milimétrica da odontologia digital à sua sensibilidade artística apurada.
+            </p>
+            <blockquote class="border-l-2 border-gold-300 pl-6 my-6 italic text-grafite-800 font-serif text-lg leading-relaxed">
+              "Meu objetivo é elevar a autoconfiança de cada paciente através de um sorriso saudável, funcional e esteticamente perfeito em sua naturalidade."
+            </blockquote>
+          </div>
+
+          <!-- Achievements/Features list -->
+          <div class="grid grid-cols-2 gap-6 pt-4 border-t border-gold-200/20">
+            <div>
+              <p class="font-serif text-3xl font-light text-gold-500">12+</p>
+              <p class="text-xs text-grafite-600 font-light mt-1">Anos de experiência clínica e pesquisa</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl font-light text-gold-500">2.5k+</p>
+              <p class="text-xs text-grafite-600 font-light mt-1">Sorrisos transformados e reabilitados</p>
+            </div>
+          </div>
+
+          <div class="pt-4">
+            <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" 
+               class="inline-flex items-center justify-center px-8 py-4 bg-gold-300 hover:bg-gold-400 text-white font-semibold tracking-wider rounded-full shadow-lg hover:shadow-xl transition-all duration-300 text-sm">
+              Agendar Avaliação com o Dr. Marcus
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Depoimentos (Prova Social Premium) -->
+  <section id="depoimentos" class="py-24 sm:py-32 bg-gold-50/20 border-t border-gold-200/10">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+      
+      <!-- Title -->
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-20 fade-in-on-scroll">
+        <span class="text-xs font-semibold tracking-[0.2em] text-gold-500 uppercase">Vidas Transformadas</span>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-grafite-900 leading-tight">
+          Histórias Reais de Pacientes
+        </h2>
+        <p class="text-base sm:text-lg text-grafite-600 font-light leading-relaxed">
+          Mais do que tratamentos clínicos, proporcionamos resgates de autoestima. Veja o depoimento de quem confiou em nosso trabalho.
+        </p>
+      </div>
+
+      <!-- Testimonials Grid (2 columns, elegant masonry cards) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        
+        <!-- Testimonial 1 -->
+        <div class="fade-in-on-scroll bg-white border border-gold-200/20 p-8 sm:p-12 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col md:flex-row gap-8 items-center md:items-start relative group">
+          <!-- Quote Icon decoration background -->
+          <span class="absolute top-6 right-8 font-serif text-gold-200/35 text-8xl leading-none select-none pointer-events-none group-hover:text-gold-300/30 transition-colors duration-300">“</span>
+          
+          <!-- Image -->
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border border-gold-200/40 shadow-md flex-shrink-0 bg-gold-50">
+            <img src="images/patient_1.png" alt="Paciente da Clínica L'Étoile" class="w-full h-full object-cover" />
+          </div>
+
+          <!-- Content -->
+          <div class="flex-grow space-y-4 text-center md:text-left">
+            <p class="font-serif text-lg sm:text-xl text-grafite-800 italic leading-relaxed font-light">
+              "Minha experiência com o Dr. Marcus superou todas as expectativas. Eu tinha muita vergonha de sorrir devido a uma antiga falha estética. O tratamento com lentes de contato devolveu minha autoconfiança de uma forma tão sutil e natural que as pessoas me elogiam sem notar que fiz um procedimento."
+            </p>
+            <div>
+              <p class="font-sans text-sm font-semibold text-grafite-900">Gabriela Menezes</p>
+              <p class="text-xs text-gold-500 mt-0.5">Paciente de Lentes de Contato Dental</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="fade-in-on-scroll bg-white border border-gold-200/20 p-8 sm:p-12 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col md:flex-row gap-8 items-center md:items-start relative group">
+          <!-- Quote Icon decoration background -->
+          <span class="absolute top-6 right-8 font-serif text-gold-200/35 text-8xl leading-none select-none pointer-events-none group-hover:text-gold-300/30 transition-colors duration-300">“</span>
+          
+          <!-- Image -->
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border border-gold-200/40 shadow-md flex-shrink-0 bg-gold-50">
+            <img src="images/patient_2.png" alt="Paciente da Clínica L'Étoile" class="w-full h-full object-cover" />
+          </div>
+
+          <!-- Content -->
+          <div class="flex-grow space-y-4 text-center md:text-left">
+            <p class="font-serif text-lg sm:text-xl text-grafite-800 italic leading-relaxed font-light">
+              "Sempre tive pânico de dentista e evitava tratamentos. Na L'Étoile, fui acolhido com um spa odontológico que transformou o momento. A anestesia computadorizada realmente não dói nada, e o Dr. Marcus realizou meu implante com uma cirurgia guiada incrível. Hoje sorrio sem medo e com orgulho."
+            </p>
+            <div>
+              <p class="font-sans text-sm font-semibold text-grafite-900">Rodrigo Barbosa</p>
+              <p class="text-xs text-gold-500 mt-0.5">Paciente de Implantodontia e Spa</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Trust Badges / Brands banner -->
+      <div class="mt-20 pt-12 border-t border-gold-200/20 grid grid-cols-2 md:grid-cols-4 gap-8 justify-items-center opacity-65 grayscale hover:grayscale-0 transition-all duration-500">
+        <span class="font-serif text-sm tracking-widest text-grafite-400">STRAUMANN GOLDEN CLINIC</span>
+        <span class="font-serif text-sm tracking-widest text-grafite-400">INVISALIGN PROVIDER</span>
+        <span class="font-serif text-sm tracking-widest text-grafite-400">3SHAPE DIGITAL DENTISTRY</span>
+        <span class="font-serif text-sm tracking-widest text-grafite-400">ONA QUALIFICAÇÃO</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA Banner Final -->
+  <section class="py-20 sm:py-28 bg-grafite-900 text-white relative overflow-hidden">
+    <!-- Abstract Design Grid Background -->
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-gold-500/10 via-transparent to-transparent pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto px-6 text-center space-y-8 relative z-10 fade-in-on-scroll">
+      <span class="text-xs font-semibold tracking-[0.2em] text-gold-300 uppercase">Seu Novo Sorriso Começa Aqui</span>
+      <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light leading-tight">
+        Permita-se viver a experiência <br class="hidden sm:inline" />
+        de uma odontologia excepcional.
+      </h2>
+      <p class="text-sm sm:text-base md:text-lg text-gold-100/70 font-light max-w-xl mx-auto leading-relaxed">
+        Agende uma consulta de avaliação detalhada com nossa equipe médica e inicie o planejamento digital do seu sorriso.
+      </p>
+      
+      <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" 
+           class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-5 bg-gold-300 hover:bg-gold-400 text-white font-semibold tracking-wider rounded-full shadow-lg hover:shadow-xl transition-all duration-300 text-sm">
+          <span>Falar com Concierge no WhatsApp</span>
+          <!-- WhatsApp Icon -->
+          <svg class="w-4 h-4 ml-2 fill-current" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.733-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.488 2.023 14.025.999 11.4 1c-5.449 0-9.873 4.38-9.877 9.808-.002 1.776.477 3.51 1.387 5.068L1.879 21.8l6.104-1.597c1.554.85 3.197 1.3 4.887 1.302h.001L12.016 22h-.008z"/>
+          </svg>
+        </a>
+        <a href="tel:+5511999999999" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-5 border border-gold-200/20 hover:border-gold-300/40 text-gold-100 font-medium tracking-wider rounded-full transition-all duration-300 text-sm">
+          Ligar para (11) 99999-9999
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-grafite-950 text-gold-100/60 pt-20 pb-10 border-t border-gold-200/5">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 grid grid-cols-1 md:grid-cols-12 gap-12 pb-16">
+      
+      <!-- Col 1: About/Logo -->
+      <div class="md:col-span-5 space-y-6">
+        <a href="#" class="flex flex-col select-none">
+          <span class="font-serif text-2xl tracking-[0.2em] text-white">L'ÉTOILE</span>
+          <span class="text-[8px] font-sans tracking-[0.4em] text-gold-400 uppercase -mt-1 pl-0.5">Odontologia Premium</span>
+        </a>
+        <p class="text-sm font-light max-w-sm leading-relaxed text-gold-100/50">
+          Clínica pioneira em reabilitação oral digital de alto padrão. Alinhamos rigor clínico a experiências sensoriais exclusivas para o seu conforto.
+        </p>
+        <p class="text-xs text-gold-400 font-light">
+          Responsável Técnico: Dr. Marcus Santos | CRO-SP 124.578
+        </p>
+      </div>
+
+      <!-- Col 2: Navigation Links -->
+      <div class="md:col-span-3 space-y-6">
+        <h4 class="text-xs font-semibold tracking-widest text-white uppercase">Navegação</h4>
+        <ul class="space-y-3 text-sm font-light">
+          <li><a href="#sobre" class="hover:text-gold-300 transition-colors">A Clínica</a></li>
+          <li><a href="#especialidades" class="hover:text-gold-300 transition-colors">Especialidades</a></li>
+          <li><a href="#tecnologia" class="hover:text-gold-300 transition-colors">Diferenciais</a></li>
+          <li><a href="#depoimentos" class="hover:text-gold-300 transition-colors">Depoimentos</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Contact & Address -->
+      <div class="md:col-span-4 space-y-6">
+        <h4 class="text-xs font-semibold tracking-widest text-white uppercase">Endereço & Atendimento</h4>
+        <div class="space-y-4 text-sm font-light text-gold-100/50">
+          <p class="leading-relaxed">
+            Av. Brigadeiro Faria Lima, 3477 - 14º andar<br />
+            Itaim Bibi, São Paulo - SP, CEP 04538-133
+          </p>
+          <div class="space-y-1">
+            <p><strong>WhatsApp:</strong> <a href="https://wa.me/5511999999999" class="hover:text-white transition-colors text-gold-300">(11) 99999-9999</a></p>
+            <p><strong>E-mail:</strong> <a href="mailto:contato@letoileodontologia.com.br" class="hover:text-white transition-colors">contato@letoileodontologia.com.br</a></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Footer -->
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-8 border-t border-gold-200/5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-light text-gold-100/30">
+      <p>© 2026 L'Étoile Odontologia Premium. Todos os direitos reservados.</p>
+      
+      <!-- Social icons -->
+      <div class="flex items-center space-x-6">
+        <a href="#" class="hover:text-white transition-colors" aria-label="Instagram">Instagram</a>
+        <a href="#" class="hover:text-white transition-colors" aria-label="Facebook">Facebook</a>
+        <a href="#" class="hover:text-white transition-colors" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" class="hover:text-white transition-colors" aria-label="Políticas de Privacidade">Privacidade</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script for Mobile Menu Toggle & Scroll Animations -->
+  <script>
+    // Navbar Scroll Transition Effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        header.classList.add('bg-off-white/90', 'backdrop-blur-md', 'shadow-sm', 'border-gold-200/10');
+        header.classList.remove('border-transparent');
+      } else {
+        header.classList.remove('bg-off-white/90', 'backdrop-blur-md', 'shadow-sm', 'border-gold-200/10');
+        header.classList.add('border-transparent');
+      }
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isExpanded = mobileMenu.classList.contains('hidden');
+      if (isExpanded) {
+        // Open
+        mobileMenu.classList.remove('hidden');
+        setTimeout(() => {
+          mobileMenu.classList.remove('scale-y-0', 'opacity-0');
+          mobileMenu.classList.add('scale-y-100', 'opacity-100');
+        }, 10);
+        // Change icon to close (X)
+        hamburgerIcon.innerHTML = `
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        `;
+      } else {
+        // Close
+        mobileMenu.classList.remove('scale-y-100', 'opacity-100');
+        mobileMenu.classList.add('scale-y-0', 'opacity-0');
+        setTimeout(() => {
+          mobileMenu.classList.add('hidden');
+        }, 300);
+        // Change icon back to hamburger
+        hamburgerIcon.innerHTML = `
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        `;
+      }
+    });
+
+    // Close mobile menu when clicking a link
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('scale-y-100', 'opacity-100');
+        mobileMenu.classList.add('scale-y-0', 'opacity-0');
+        setTimeout(() => {
+          mobileMenu.classList.add('hidden');
+        }, 300);
+        hamburgerIcon.innerHTML = `
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        `;
+      });
+    });
+
+    // Reveal elements on scroll (Intersection Observer)
+    const fadeElements = document.querySelectorAll('.fade-in-on-scroll');
+    const revealOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target); // Stop tracking once visible
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+
+    fadeElements.forEach(el => {
+      revealOnScroll.observe(el);
+    });
+  </script>
+</body>
+</html>
